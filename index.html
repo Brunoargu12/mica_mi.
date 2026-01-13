@@ -1,0 +1,112 @@
+
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<title>Minha Mi ❤️</title>
+<link href="https://fonts.googleapis.com/css2?family=Great+Vibes&display=swap" rel="stylesheet">
+<style>
+body, html { margin:0; padding:0; width:100%; height:100%; font-family:Arial,sans-serif;}
+.page{display:none;width:100%;height:100vh;background-size:cover;background-position:center;color:white;text-align:center}
+.page.active{display:flex;flex-direction:column;justify-content:center;align-items:center}
+.overlay{background:rgba(0,0,0,.6);padding:25px;border-radius:15px;max-width:90%}
+input{padding:10px;font-size:18px;width:90%;margin-top:15px;border-radius:5px;border:none}
+button{margin-top:15px;padding:12px 25px;font-size:18px;border:none;border-radius:25px;cursor:pointer}
+.red{background:red;color:white}
+.pink{background:hotpink;color:white}
+#error{margin-top:10px;color:pink}
+.carousel{width:280px;height:380px;border-radius:15px;overflow:hidden;box-shadow:0 0 20px gold}
+.carousel img{width:100%;height:100%;object-fit:cover;transition:opacity .5s}
+.wheel{margin-top:20px;width:120px;height:120px;border:8px solid gold;border-radius:50%;cursor:pointer;position:relative;animation:spinIdle 6s linear infinite}
+.wheel::after{content:'';position:absolute;width:6px;height:50%;background:gold;top:0;left:50%;transform:translateX(-50%)}
+@keyframes spinIdle { from{transform:rotate(0)} to{transform:rotate(360deg)} }
+.bonus-text{color:gold;font-size:22px;font-family:'Great Vibes', cursive}
+.casal{margin-top:20px;width:150px;height:200px;object-fit:cover;border:3px solid gold}
+.small{font-size:14px;margin-top:5px}
+.fade-in{animation:fade 2s}
+@keyframes fade{from{opacity:0}to{opacity:1}}
+</style>
+</head>
+<body>
+
+<div id="page1" class="page active" style="background-image:url('imagem1.jpg')">
+<div class="overlay fade-in">
+<p>
+O que é, o que é?<br><br>
+É linda como um grande campo de lírios,<br>
+seus olhos são tão profundos quanto a noite,<br>
+seus cabelos, vermelhos como pedras de rubi,<br>
+seu sorriso vale mais que diamante,<br>
+sempre cativa meu coração.<br><br>
+Quem é?
+</p>
+<input id="answer" placeholder="Digite sua resposta">
+<button class="red" onclick="checkAnswer()">Confirmar</button>
+<div id="error"></div>
+</div>
+</div>
+
+<div id="page2" class="page" style="background-image:url('imagem2.jpg')">
+<audio id="music" src="musica.mp3" loop></audio>
+<div class="carousel">
+<img id="carouselImage" src="foto1.jpg">
+</div>
+<div class="wheel" onclick="nextPhoto()"></div>
+<button class="pink" onclick="openBonus()">Bônus</button>
+</div>
+
+<div id="page3" class="page" style="background-image:url('imagem3.jpg')">
+<div class="overlay fade-in">
+<div class="bonus-text">
+Meu amor,<br><br>
+o brilho que fica nos meus olhos quando penso em você…<br>
+como descrever você sem ficar dias falando sobre isso?<br><br>
+Você é uma princesa perfeita, cheia de sorrisos lindos que encantam a minha vida.<br>
+A vida é mais vivida com você nela, é mais emocionante.<br><br>
+Com você existe paixão, risos, abraços quentinhos e beijos carregados de amor puro.<br><br>
+Minha Mi, eu te amo muito.<br>
+Você é o sol da minha vida, e eu nunca me canso de dizer isso.<br><br>
+Seja feliz comigo, vamos casar também…<br>
+porque, se não, eu te roubo e coloco em cativeiro,<br>
+porque eu te amo, Mi, amo muito você.
+</div>
+<img src="foto_casal_3x4.jpg" class="casal">
+<div class="small">te amo infinitamente</div>
+</div>
+</div>
+
+<script>
+const validAnswers=["micaela","Micaela","mi'","Mi","eu"];
+const photos=[
+"foto1.jpg","foto2.jpg","foto3.jpg","foto4.jpg","foto5.jpg","foto6.jpg",
+"foto7.jpg","foto8.jpg","foto9.jpg","foto10.jpg","foto11.jpg","foto12.jpg",
+"foto13.jpg","foto14.jpg","foto15.jpg","foto16.jpg"
+];
+let currentPhoto=0;
+function checkAnswer(){
+const v=document.getElementById("answer").value.trim();
+if(validAnswers.includes(v)){
+document.getElementById("page1").classList.remove("active");
+document.getElementById("page2").classList.add("active");
+const m=document.getElementById("music");
+m.volume=0;
+m.play();
+let vol=0;
+const fade=setInterval(()=>{vol+=0.05;m.volume=Math.min(vol,1);if(vol>=1)clearInterval(fade)},200);
+}else{
+document.getElementById("error").innerText="você não é minha mi";
+}}
+function nextPhoto(){
+currentPhoto=(currentPhoto+1)%photos.length;
+const img=document.getElementById("carouselImage");
+img.style.opacity=0;
+setTimeout(()=>{img.src=photos[currentPhoto];img.style.opacity=1},300);
+}
+function openBonus(){
+document.getElementById("page2").classList.remove("active");
+document.getElementById("page3").classList.add("active");
+}
+</script>
+
+</body>
+</html>
